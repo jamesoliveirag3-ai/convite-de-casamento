@@ -1705,11 +1705,19 @@
   </script>
 <a id="link-mural" href="confirmados.html" hidden style="position:fixed;left:14px;bottom:14px;z-index:20;padding:11px 18px;border-radius:999px;background:#9A762F;color:#fff;font:600 .8rem Montserrat,sans-serif;text-decoration:none">Mural dos confirmados</a>
   <script>
-    var MOSTRAR_BOTAO_MURAL = false;
-    fetch(LINK_APPS_SCRIPT, { method: 'POST', body: JSON.stringify({ action: 'mural' }) })
+  var MOSTRAR_BOTAO_MURAL = false;
+
+  if (MOSTRAR_BOTAO_MURAL) {
+    fetch(LINK_APPS_SCRIPT, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'mural' })
+    })
       .then(function (r) { return r.json(); })
-      .then(function (d) { if (d.status === 'success') document.getElementById('link-mural').hidden = false; })
+      .then(function (d) {
+        if (d.status === 'success') {
+          document.getElementById('link-mural').hidden = false;
+        }
+      })
       .catch(function () {});
-  </script>
-</body>
-</html>
+  }
+</script>
