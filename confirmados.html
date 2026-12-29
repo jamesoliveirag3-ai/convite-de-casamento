@@ -1682,7 +1682,8 @@
     fetch(LINK_APPS_SCRIPT, { method: 'POST', body: JSON.stringify({ action: 'mural' }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d.status !== 'success') return;
+        if (d.status !== 'success') { diagnostico(d.status + ' ' + (d.message || '')); return; }
+        if (!d.nomes.length) diagnostico('mural ativo, mas nenhum nome com presença Sim');
         const por = function (id, tag, lista) {
           lista.forEach(function (texto, i) {
             const el = document.createElement(tag);
@@ -1695,7 +1696,14 @@
         por('recados', 'p', d.recados);
         document.getElementById('titulo-recados').hidden = !d.recados.length;
         document.getElementById('mural').hidden = false;
-      }).catch(function () {});
+      }).catch(function (e) { diagnostico('falha no envio: ' + e); });
+    function diagnostico(texto) {
+      if (location.hash !== '#teste') return;
+      const p = document.createElement('p');
+      p.textContent = 'Diagnóstico: ' + texto;
+      p.style.cssText = 'padding:16px;text-align:center;background:#fff3cd;color:#333;font:16px sans-serif';
+      document.body.prepend(p);
+    }
     document.addEventListener('click', function () { iniciarMusica(); }, { once: true });
   </script>
 </body>
