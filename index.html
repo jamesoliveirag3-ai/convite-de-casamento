@@ -989,6 +989,12 @@
     @keyframes balanco { 0%, 100% { transform: perspective(600px) rotateY(-30deg) rotateZ(-3deg); } 50% { transform: perspective(600px) rotateY(30deg) rotateZ(3deg) translateY(-7px); } }
     @keyframes brilho { to { background-position: -50% 0; } }
     @media (prefers-reduced-motion: reduce) { .par, .par::after { animation: none; } }
+    /* ===== MIMOS LADO A LADO ===== */
+    #presentes .gifts-list { display: flex; flex-flow: row wrap; justify-content: center; align-items: stretch; gap: 14px; }
+    #presentes .gifts-list > * { width: 100%; }
+    #presentes .gifts-list > .gift-card { position: relative; width: calc(50% - 7px); margin: 0; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+    #presentes .gift-thumb { margin: 0; }
+    #presentes .gift-check { position: absolute; top: 8px; right: 8px; }
   </style>
 </head>
 <body>
