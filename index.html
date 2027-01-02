@@ -995,6 +995,11 @@
     #presentes .gifts-list > .gift-card { position: relative; width: calc(50% - 7px); margin: 0; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     #presentes .gift-thumb { margin: 0; }
     #presentes .gift-check { position: absolute; top: 8px; right: 8px; }
+
+    /* ===== PULSAR DO PRAZO: 1.8s é a velocidade ===== */
+    .deadline-badge { display: inline-block; animation: pulsa-prazo 1.8s ease-in-out infinite; }
+    @keyframes pulsa-prazo { 0%, 100% { scale: 1; box-shadow: 0 0 0 0 rgba(182,141,62,.55); } 50% { scale: 1.05; box-shadow: 0 0 0 9px rgba(182,141,62,0); } }
+    @media (prefers-reduced-motion: reduce) { .deadline-badge { animation: none; } }
   </style>
 </head>
 <body>
@@ -1190,72 +1195,63 @@
       </p>
 
       <div class="gifts-list">
-        <!-- 1. Sorvete -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Uma casquinha de amor para dois', 20, this)">
-          <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1562157565-ceb3c611b537?auto=format&fit=crop&fm=jpg&q=85&w=600" alt="Duas casquinhas de sorvete" loading="lazy" /></div>
-          <div class="gift-info">
-            <div class="gift-name">Uma casquinha de amor para dois</div>
-            <div class="gift-price">R$ 20,00</div>
-          </div>
-          <span class="gift-check" aria-hidden="true"></span>
-        </div>
 
         <!-- 2. Bolo / Sobremesa -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Sobremesa dos apaixonados', 30, this)">
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Sobremesa dos apaixonados', 50, this)">
           <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
           <div class="gift-info">
             <div class="gift-name">Sobremesa dos apaixonados</div>
-            <div class="gift-price">R$ 30,00</div>
-          </div>
-          <span class="gift-check" aria-hidden="true"></span>
-        </div>
-
-        <!-- 3. Um brinde — taças em cálice com reflexo -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um brinde ao nosso felizes para sempre', 50, this)">
-          <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
-          <div class="gift-info">
-            <div class="gift-name">Um brinde ao nosso felizes para sempre</div>
             <div class="gift-price">R$ 50,00</div>
           </div>
           <span class="gift-check" aria-hidden="true"></span>
         </div>
 
+        <!-- 3. Um brinde — taças em cálice com reflexo -->
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um brinde ao nosso felizes para sempre', 70, this)">
+          <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
+          <div class="gift-info">
+            <div class="gift-name">Um brinde ao nosso felizes para sempre</div>
+            <div class="gift-price">R$ 70,00</div>
+          </div>
+          <span class="gift-check" aria-hidden="true"></span>
+        </div>
+
         <!-- 4. Café da manhã -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Café da manhã especial do casal', 80, this)">
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Café da manhã especial do casal', 90, this)">
           <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
           <div class="gift-info">
             <div class="gift-name">Café da manhã especial do casal</div>
-            <div class="gift-price">R$ 80,00</div>
+            <div class="gift-price">R$ 90,00</div>
           </div>
           <span class="gift-check" aria-hidden="true"></span>
         </div>
 
         <!-- 5. Almoço -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um almoço com vista especial', 100, this)">
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um almoço com vista especial', 120, this)">
           <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
           <div class="gift-info">
             <div class="gift-name">Um almoço com vista especial</div>
-            <div class="gift-price">R$ 100,00</div>
-          </div>
-          <span class="gift-check" aria-hidden="true"></span>
-        </div>
-
-        <!-- 6. Passeio ao pôr do sol -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Passeio ao pôr do sol', 120, this)">
-          <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
-          <div class="gift-info">
-            <div class="gift-name">Passeio ao pôr do sol</div>
             <div class="gift-price">R$ 120,00</div>
           </div>
           <span class="gift-check" aria-hidden="true"></span>
         </div>
 
+        <!-- 6. Passeio ao pôr do sol -->
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Passeio ao pôr do sol', 150, this)">
+          <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
+          <div class="gift-info">
+            <div class="gift-name">Passeio ao pôr do sol</div>
+            <div class="gift-price">R$ 150,00</div>
+          </div>
+          <span class="gift-check" aria-hidden="true"></span>
+        </div>
+
         <!-- 7. Jantar -->
-        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um jantar especial de lua de mel', 150, this)">
+        <div class="gift-card" role="button" tabindex="0" aria-pressed="false" onclick="selecionarPresente('Um jantar especial de lua de mel', 200, this)">
           <div class="gift-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=320&h=320&fit=crop&crop=center" alt="" loading="lazy" /></div>
           <div class="gift-info">
             <div class="gift-name">Um jantar especial de lua de mel</div>
-            <div class="gift-price">R$ 150,00</div>
+            <div class="gift-price">R$ 200,00</div>
           </div>
           <span class="gift-check" aria-hidden="true"></span>
         </div>
